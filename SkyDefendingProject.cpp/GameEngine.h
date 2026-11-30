@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <vector>
@@ -7,7 +8,6 @@
 #include <QRect>
 #include <QColor>
 
-// Base Enemy class using polymorphism
 class Enemy {
 protected:
     int x, y;
@@ -19,7 +19,7 @@ public:
     Enemy(int startX, int startY, int w = 36, int h = 28, int spd = 2);
     virtual ~Enemy() = default;
 
-    virtual void move() = 0; // Pure virtual function for polymorphic movement
+    virtual void move() = 0;
     virtual QColor getColor() const;
 
     QRect getBounds() const;
@@ -37,6 +37,7 @@ public:
 class FastEnemy : public Enemy {
 private:
     int dir;
+
 public:
     FastEnemy(int startX, int startY);
     void move() override;
@@ -53,7 +54,6 @@ struct Projectile {
     QRect getBounds() const;
 };
 
-// Core Game Logic & Rules (Independent of GUI)
 class SkyDefendingGame {
 public:
     static constexpr int ARENA_WIDTH = 780;
@@ -67,13 +67,16 @@ public:
     int score;
     int bestScore;
     int lives;
+
     bool isRunning;
     bool isPaused;
     bool isGameOver;
+
     QString statusMessage;
 
     std::vector<std::unique_ptr<Enemy>> enemies;
     std::vector<Projectile> shots;
+
     int spawnCounter;
 
     SkyDefendingGame();
@@ -83,7 +86,20 @@ public:
     void restart();
     void togglePause();
     bool movePlayer(int direction);
+
+    void addScore();
+    void addScore(int points);
+
     bool fire();
     void spawnWave();
     void updateGameState();
 };
+
+template <typename T>
+T getBigger(T a, T b)
+{
+    if (a > b)
+        return a;
+
+    return b;
+}

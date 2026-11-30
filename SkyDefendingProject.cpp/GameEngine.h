@@ -88,7 +88,6 @@ public:
     bool movePlayer(int direction);
     void addScore();
     void addScore(int points);
-
     bool fire();
     void spawnWave();
     void updateGameState();

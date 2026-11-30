@@ -86,7 +86,6 @@ public:
     void restart();
     void togglePause();
     bool movePlayer(int direction);
-
     void addScore();
     void addScore(int points);
 
